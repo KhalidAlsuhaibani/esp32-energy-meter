@@ -1,6 +1,6 @@
 %[text] # esp32 smart meter
 % Purpose:calculate the current using an esp 32
-% Author: Khalid ali
+% Author: Khaled Alsuhaibani
 % Date:25/12/2026
 clear; clc; close all
 %%

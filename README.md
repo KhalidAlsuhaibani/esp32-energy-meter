@@ -4,7 +4,7 @@ A single-phase energy meter built with an ESP32 that measures voltage, current, 
 
 **Author:** Khaled Alsuhaibani, Electrical Engineering student, King Saud University
 
-**Status:** Stage 1 design finished (schematic drawn in KiCad). Waiting for parts to arrive.
+**Status:** Stage 1 (current measurement) is designed and simulated in MATLAB. The parts have arrived, and hardware testing is next. See the [Stage 1 page](stage1/README.md).
 
 ---
 

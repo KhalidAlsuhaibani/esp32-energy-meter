@@ -55,7 +55,7 @@ Largest Vrms = 1.65 / √2 = 1.167 V
 Largest Iload = 1.167 × 20 = 23.3 A
 ```
 
-23.3 A is the theoretical limit. I set the design limit at **20 A** to leave a margin, because the ESP32's ADC is less accurate near 0 V and 3.3 V.
+23.3 A is the theoretical limit. The design limit is **15 A**: my 10 A requirement plus a 50% margin. At 15 A the signal stays between 0.59 and 2.71 V, away from 0 V and 3.3 V, where the ESP32's ADC is less accurate.
 
 ## Simulation results
 
@@ -102,7 +102,7 @@ Using 10 cycles made the readings about 2.9 times steadier. Both averages are sl
 
 ## Design decisions
 
-- **100 Ω burden instead of 50 Ω:** 50 Ω would double the range to about 46.7 A, but halve the signal, so each ADC step would be worth 0.032 A instead of 0.016 A. I chose the stronger signal because 20 A covers most household appliances.
+- **100 Ω burden instead of 50 Ω:** 50 Ω would double the range to about 46.7 A, but halve the signal, so each ADC step would be worth 0.032 A instead of 0.016 A. I chose the stronger signal because the design limit is only 15 A, so the extra range is not needed.
 - **10-cycle window:** 10 cycles at 60 Hz take about 0.167 s. That is long enough to average out noise and short enough to catch a load switching on or off.
 - **Removing the bias before RMS:** if the 1.65 V stays in, a 10 A load reads about 34.5 A, and no load at all reads 33 A.
 - **GPIO34:** it belongs to ADC1, which still works when Wi-Fi is on. ADC2 pins can conflict with Wi-Fi.
